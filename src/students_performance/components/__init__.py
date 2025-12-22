@@ -1,0 +1,1 @@
+from students_performance.components.data_ingestion import DataIngestion

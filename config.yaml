@@ -1,0 +1,67 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/data_ingestion
+  source_type: kaggle
+  kaggle:
+    dataset: adithyabshetty100/student-performance
+  raw_data_dir: artifacts/data_ingestion/raw
+  train_data_path: artifacts/data_ingestion/train.csv
+  test_data_path: artifacts/data_ingestion/test.csv
+  test_size: 0.2
+  random_state: 42
+
+data_validation:
+  root_dir: artifacts/data_validation
+  required_columns:
+    - gender
+    - race/ethnicity
+    - parental level of education
+    - lunch
+    - test preparation course
+    - math score
+    - reading score
+    - writing score
+
+data_transformation:
+  root_dir: artifacts/data_transformation
+  preprocessor_path: artifacts/data_transformation/preprocessor.pkl
+  numerical_columns: []  # No numerical features, only categorical
+  categorical_columns:
+    - gender
+    - race/ethnicity
+    - parental level of education
+    - lunch
+    - test preparation course
+
+model_trainer:
+  root_dir: artifacts/model_trainer
+  trained_model_path: artifacts/model_trainer/model.pkl
+  target_column: average_score   # Target is now the derived average
+
+  models:
+    linear_regression:
+      fit_intercept: true
+
+    lasso:
+      alpha: 0.01
+
+    ridge:
+      alpha: 1.0
+
+    random_forest:
+      n_estimators: 100
+      max_depth: null
+      random_state: 42
+
+model_evaluation:
+  metrics:
+    - r2_score
+    - mean_absolute_error
+    - mean_squared_error
+    - root_mean_squared_error
+
+logging:
+  level: INFO
+  log_dir: logs
+  log_file: running_logs.log
